@@ -146,20 +146,6 @@ const plantData = {
       safety: 'Considerar su tamaño adulto y la caída de hojas y frutos. No consumir sus semillas sin una identificación confiable.'
     }
   },
-  morron: {
-    title: 'Morrón',
-    description: 'Planta anual de huerta que produce frutos grandes, crujientes y coloridos. Se cultiva como un pimiento dulce y necesita calor, luz y riego regular.',
-    light: 'Sol directo abundante, preferentemente varias horas durante el día.',
-    water: 'Regular y moderado. Mantener el sustrato húmedo sin encharcar y aumentar el riego durante el calor.',
-    soil: 'Fértil, suelto y bien drenado, enriquecido con materia orgánica.',
-    temp: 'Cálida a templada. Protege los plantines del frío y las heladas.',
-    extra: {
-      botany: 'Es una planta herbácea anual de la familia Solanaceae. Posee tallos ramificados, hojas simples y frutos huecos que pueden ser verdes, amarillos, naranjas o rojos según su madurez y variedad.',
-      cultivation: 'Se inicia normalmente por semillas en almácigo y luego se trasplanta al alcanzar varios pares de hojas. Conviene separarlos con suficiente espacio, tutorar si hace falta y mantener la humedad constante sin dejar agua acumulada.',
-      uses: 'Sus frutos se consumen frescos en ensaladas, asados, rellenos y preparaciones cocidas. También puede conservarse en frascos, congelarse o utilizarse seco según la variedad.',
-      safety: 'Lavar bien los frutos antes de consumirlos. Las personas alérgicas deben evitarlo si presentan síntomas y consultar ante una reacción adversa.'
-    }
-  },
   lechuga: {
     title: 'Lechuga',
     description: 'Hortaliza de hojas tiernas que crece rápidamente y puede cultivarse en macetas o huertas. Requiere humedad constante y protección de calor intenso.',
@@ -257,3 +243,77 @@ if (ticCredit && ticModal) {
   });
 }
 
+// Tarjeta interactiva de la materia Marco Jurídico
+const marcoCredit = document.querySelector('.subject-credit[data-subject="marco-juridico"]') || document.getElementById('marcoCredit');
+const marcoModal = document.getElementById('marcoModal');
+
+function openMarcoModal() {
+  marcoModal.classList.add('open');
+  marcoModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  marcoModal.querySelector('.subject-card-close').focus();
+}
+
+function closeMarcoModal() {
+  marcoModal.classList.remove('open');
+  marcoModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (marcoCredit && marcoModal) {
+  marcoCredit.addEventListener('click', openMarcoModal);
+  document.querySelectorAll('[data-close-marco]').forEach(control => control.addEventListener('click', closeMarcoModal));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && marcoModal.classList.contains('open')) closeMarcoModal();
+  });
+}
+
+// Tarjeta interactiva de EDI
+const ediCredit = document.querySelector('.subject-credit[data-subject="edi"]');
+const ediModal = document.getElementById('ediModal');
+
+function openEdiModal() {
+  ediModal.classList.add('open');
+  ediModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  ediModal.querySelector('.subject-card-close').focus();
+}
+
+function closeEdiModal() {
+  ediModal.classList.remove('open');
+  ediModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (ediCredit && ediModal) {
+  ediCredit.addEventListener('click', openEdiModal);
+  document.querySelectorAll('[data-close-edi]').forEach(control => control.addEventListener('click', closeEdiModal));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && ediModal.classList.contains('open')) closeEdiModal();
+  });
+}
+
+// Tarjeta interactiva de Tecnología y Gestión
+const tecnologiaGestionCredit = document.querySelector('.subject-credit[data-subject="tecnologia-gestion"]');
+const tecnologiaGestionModal = document.getElementById('tecnologiaGestionModal');
+
+function openTecnologiaGestionModal() {
+  tecnologiaGestionModal.classList.add('open');
+  tecnologiaGestionModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  tecnologiaGestionModal.querySelector('.subject-card-close').focus();
+}
+
+function closeTecnologiaGestionModal() {
+  tecnologiaGestionModal.classList.remove('open');
+  tecnologiaGestionModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (tecnologiaGestionCredit && tecnologiaGestionModal) {
+  tecnologiaGestionCredit.addEventListener('click', openTecnologiaGestionModal);
+  document.querySelectorAll('[data-close-tecnologia-gestion]').forEach(control => control.addEventListener('click', closeTecnologiaGestionModal));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && tecnologiaGestionModal.classList.contains('open')) closeTecnologiaGestionModal();
+  });
+}
